@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拉链的三种齿形</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #faf9f5;
+      color: #202b25;
+      font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 1080px; margin: auto; padding: 32px clamp(16px, 4vw, 48px); }
+    header { border-top: 3px solid #264d3e; padding-top: 18px; }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; }
+    header p { margin-top: 10px; }
+    .samples {
+      margin: 26px 0 18px;
+      border-block: 1px solid #aeb8ac;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    figure {
+      --ink: #176557;
+      display: grid;
+      grid-template-areas: "title" "drawing" "caption";
+      grid-template-rows: auto auto 1fr;
+      gap: 12px;
+      padding: 18px 14px;
+    }
+    figure + figure { border-left: 1px solid #c8d0c5; }
+    figure:last-child { --ink: #8a522b; }
+    .title { grid-area: title; }
+    h2 { font-size: 21px; line-height: 1.35; }
+    .term {
+      color: #4a6053;
+      font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    }
+    figcaption { grid-area: caption; font-size: 15px; }
+    .sample {
+      grid-area: drawing;
+      display: block;
+      width: 100%;
+      height: 210px;
+      background: #eef1e9;
+    }
+    .sample text { fill: #293d32; font: 13px system-ui, sans-serif; }
+    .tape { fill: #bac8b8; }
+    .seam { fill: none; stroke: #536959; stroke-dasharray: 3 4; }
+    .filament { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+    .tooth { fill: var(--ink); }
+    .edge { fill: none; stroke: #f8e2c1; }
+    .leader { fill: none; stroke: #526357; }
+    footer { color: #4d594f; font-size: 14px; }
+    @media (max-width: 680px) {
+      main { padding-top: 20px; }
+      .samples { grid-template-columns: 1fr; margin-top: 20px; }
+      figure {
+        grid-template-areas: "title drawing" "caption drawing";
+        grid-template-columns: minmax(0, 1fr) minmax(156px, 1.25fr);
+        grid-template-rows: 1fr 1fr;
+        align-items: start;
+        gap: 8px 12px;
+        padding: 14px 0;
+      }
+      figure + figure { border-left: 0; border-top: 1px solid #c8d0c5; }
+      .title { align-self: end; }
+      .sample { align-self: center; }
+    }
+    @media (max-width: 290px) {
+      figure { grid-template-areas: "title" "drawing" "caption"; grid-template-columns: 1fr; grid-template-rows: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>拉链的三种齿形</h1>
+      <p>沿着布带往下看，哪些齿连在一起？</p>
+    </header>
+    <noscript><p>请启用 JavaScript 以显示矢量图。</p></noscript>
+    <div class="samples">
+      <figure>
+        <div class="title"><h2>螺旋齿</h2><span class="term" lang="en">Coil</span></div>
+        <svg class="sample" data-type="coil" role="img" aria-label="一根连续的塑料丝沿布带边缘绕成一列螺旋"></svg>
+        <figcaption>从一个圈走到下一个圈，沿着的都是同一根塑料丝。</figcaption>
+      </figure>
+      <figure>
+        <div class="title"><h2>注塑树脂齿</h2><span class="term" lang="en">Molded plastic</span></div>
+        <svg class="sample" data-type="molded" role="img" aria-label="独立的树脂齿逐颗注塑在布带边缘"></svg>
+        <figcaption>每颗树脂齿单独注塑在布带上，齿与齿之间有空隙。</figcaption>
+      </figure>
+      <figure>
+        <div class="title"><h2>金属齿</h2><span class="term" lang="en">Metal</span></div>
+        <svg class="sample" data-type="metal" role="img" aria-label="独立的金属齿逐颗夹固在布带边缘"></svg>
+        <figcaption>每颗金属齿的根部夹紧布带，齿头朝外伸出。</figcaption>
+      </figure>
+    </div>
+    <footer>图中只画一侧布带，齿形经过简化。单凭这张图无法判断哪一种更耐用。</footer>
+  </main>
+  <script>
+    (() => {
+      function add(svg, tag, attributes, text) {
+        const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+        if (text) element.textContent = text;
+        svg.appendChild(element);
+      }
+
+      function draw(svg) {
+        // Keep both labels in view when the browser scales a very narrow drawing.
+        const width = Math.max(128, svg.getBoundingClientRect().width);
+        const x = width * 0.45;
+        svg.setAttribute('viewBox', `0 0 ${width} 210`);
+        svg.replaceChildren();
+        add(svg, 'rect', { x: x - 55, y: 22, width: 60, height: 174, rx: 2, class: 'tape' });
+        add(svg, 'path', { d: `M${x - 40} 24V194`, class: 'seam' });
+        add(svg, 'text', { x: x - 54, y: 15 }, '布带');
+
+        const type = svg.dataset.type;
+        if (type === 'coil') {
+          let path = '';
+          for (let i = 0; i <= 720; i++) {
+            const t = i / 720 * Math.PI * 2 * 7;
+            const px = x + 20 * Math.cos(t);
+            const py = 33 + 21 * t / (2 * Math.PI) + 5 * Math.sin(t);
+            path += `${i === 0 ? 'M' : 'L'}${px.toFixed(2)} ${py.toFixed(2)} `;
+          }
+          add(svg, 'path', { d: path, class: 'filament' });
+          add(svg, 'path', { d: `M${x - 12} 31V189`, class: 'seam' });
+          add(svg, 'text', { x: x + 32, y: 103 }, '连续');
+          add(svg, 'path', { d: `M${x + 29} 107L${x + 19} 116`, class: 'leader' });
+          return;
+        }
+
+        for (let i = 0; i < 7; i++) {
+          const y = 29 + i * 23;
+          const path = type === 'molded'
+            ? `M${x-12} ${y}H${x+8}V${y+5}H${x+19}V${y+2}H${x+29}V${y+17}H${x+19}V${y+14}H${x+8}V${y+19}H${x-12}Z`
+            : `M${x-12} ${y}H${x+8}L${x+17} ${y+5}H${x+27}V${y+14}H${x+17}L${x+8} ${y+19}H${x-12}Z`;
+          add(svg, 'path', { d: path, class: 'tooth' });
+          if (type === 'metal') {
+            add(svg, 'path', { d: `M${x-7} ${y+5}H${x+5}M${x-7} ${y+14}H${x+5}`, class: 'edge' });
+          }
+        }
+        add(svg, 'text', { x: x + 37, y: 103 }, '独立');
+        add(svg, 'path', { d: `M${x + 34} 107L${x + 27} 112`, class: 'leader' });
+      }
+
+      const observer = new ResizeObserver(entries => entries.forEach(entry => draw(entry.target)));
+      for (const svg of document.querySelectorAll('.sample')) {
+        draw(svg);
+        observer.observe(svg);
+      }
+    })();
+  </script>
+</body>
+</html>
