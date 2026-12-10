@@ -1,5 +1,7 @@
 # Zipper anatomy
 
+English · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md)
+
 I drew one edge of three zippers to show how a continuous coil differs from separate teeth. I kept the labels in Chinese so I can match the drawings to the terms in product descriptions.
 
 ## Open the page
